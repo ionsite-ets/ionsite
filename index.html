@@ -77,8 +77,15 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:14px}
 
 /* Services */
 .groups{display:grid;gap:56px;margin-top:40px}
-.group h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:3px solid var(--ink);margin-bottom:26px}
+.group summary{list-style:none;cursor:pointer}
+.group summary::-webkit-details-marker{display:none}
+.group h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
 .group h3 .i{color:var(--volt-dark);stroke-width:2.4}
+.group h3 span{flex:1}
+.group h3 .chev{color:var(--ink-3);transition:transform .2s}
+.group[open] h3 .chev{transform:rotate(180deg)}
+.group summary:hover h3 span{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--volt)}
+.group .cols{padding-top:26px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 40px}
 .svc h4{font-size:1.05rem;font-weight:700;margin-bottom:10px}
 .svc li{position:relative;padding-left:18px;color:var(--ink-2);margin:5px 0;line-height:1.45}
@@ -103,7 +110,7 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:14px}
 .acc-body{padding:6px 26px 30px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 12px 12px}
 .acc-body .cols{padding-top:26px}
 .acc-body .cols.two{grid-template-columns:repeat(auto-fit,minmax(240px,420px))}
-.groups{gap:16px;margin-top:34px}
+.groups{gap:36px;margin-top:34px}
 @media (max-width:720px){.acc summary{flex-direction:column;align-items:stretch}.acc-btn{justify-content:center}}
 
 /* Inspections */
@@ -239,16 +246,9 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
 
     <div class="groups">
 
-      <details class="acc">
-        <summary>
-          <span class="acc-head">
-            <svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-            <span><b>Residential</b>Repairs, panel upgrades, EV chargers, inspections and electrical consulting for homeowners and landlords.</span>
-          </span>
-          <span class="btn ghost acc-btn"><span class="show">Show residential services</span><span class="hide">Hide residential services</span></span>
-        </summary>
-        <div class="acc-body">
-<div class="cols">
+      <details class="group">
+        <summary><h3><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Residential</span><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></h3></summary>
+        <div class="cols">
           <div class="svc">
             <h4>Residential electrical</h4>
             <ul><li>Repairs and troubleshooting</li><li>Electrical inspections</li><li>Circuit breaker panel upgrades</li><li>Outlets, switches and receptacles</li><li>Ceiling fans</li><li>Electric vehicle chargers</li><li>Smoke and CO2 detectors</li><li class="more">and more</li></ul>
@@ -262,19 +262,11 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
             <ul><li>Electrical inspection for rental by-law compliance</li><li>ESA plan review documents</li><li>Service layouts and duct banks</li><li class="more">and more</li></ul>
           </div>
         </div>
-        </div>
       </details>
 
-      <details class="acc">
-        <summary>
-          <span class="acc-head">
-            <svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span><b>Commercial, institutional and property management</b>Offices, retail, institutions and managed properties. Lighting, maintenance, cabling, site inspection and contract monitoring.</span>
-          </span>
-          <span class="btn ghost acc-btn"><span class="show">Show commercial services</span><span class="hide">Hide commercial services</span></span>
-        </summary>
-        <div class="acc-body">
-<div class="cols">
+      <details class="group">
+        <summary><h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Commercial, institutional and property management</span><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></h3></summary>
+        <div class="cols">
           <div class="svc">
             <h4>Commercial electrical</h4>
             <ul><li>Office lighting solutions</li><li>Emergency and exit lighting</li><li>Data and communication cabling</li><li>Offices, storefronts and retail</li><li class="more">and more</li></ul>
@@ -291,7 +283,6 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
             <h4>Site inspection and contract monitoring</h4>
             <ul><li>Electrical construction</li><li>Municipal water projects</li><li>Energy sector projects</li><li>Institutional projects</li><li class="more">and more</li></ul>
           </div>
-        </div>
         </div>
       </details>
 
@@ -431,7 +422,7 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
   document.querySelector('[data-close-rates]').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   // Service groups: only one open at a time
-  var accs = document.querySelectorAll('details.acc');
+  var accs = document.querySelectorAll('details.group, details.acc');
   accs.forEach(function(d){
     d.addEventListener('toggle', function(){
       if (d.open) accs.forEach(function(o){ if (o !== d) o.open = false; });
