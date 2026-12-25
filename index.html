@@ -4,339 +4,398 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ionsite Electrical and Technical Services</title>
-<meta name="description" content="Licensed electrical contractor serving the GTA and Durham Region. Residential, commercial, institutional electrical services, inspections, consulting, drafting and technical writing. 24/7 service.">
+<meta name="description" content="Licensed electrical contractor in Oshawa serving the GTA and Durham Region. Residential, commercial and institutional electrical work, inspections, consulting, drafting and technical writing. 24-hour urgent service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#3B82F6; --blue-dark:#2563EB; --blue-light:#60A5FA; --blue-pale:#EFF6FF; --blue-pale2:#DBEAFE;
-  --green:#22C55E; --green-dark:#16A34A; --ink:#1F2937; --grey:#4B5563; --grey-light:#6B7280;
-  --navy:#0F1E45; --black:#111827; --white:#fff;
+  --ink:#15191E; --ink-2:#3A424B; --ink-3:#6B7480;
+  --paper:#FFFFFF; --band:#F2F4F7; --line:#D9DEE5;
+  --volt:#F5B400; --volt-dark:#C98F00; --steel:#1F4E79; --steel-light:#E8F0F8;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;background:var(--white)}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue-light);outline-offset:3px}
-svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
-.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(24px,5.5vw,120px)}
-.hero .wrap{width:100%;max-width:none;padding:0 clamp(24px,7.5vw,170px)}
-h2{font-size:clamp(2rem,3.5vw,2.6rem);font-weight:700;margin:0 0 20px;text-align:center;line-height:1.2}
-h2 .i,h3 .i{color:var(--blue);margin-right:10px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:var(--steel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.band{background:var(--band)}
+section{padding:72px 0}
+.kicker{font-size:.95rem;font-weight:600;color:var(--ink-3);margin-bottom:10px}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:14px}
+.intro{max-width:62ch;color:var(--ink-2);font-size:1.08rem}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100vh;color:var(--white);display:flex;flex-direction:column;
-  background:linear-gradient(105deg,rgba(37,64,180,.92) 0%,rgba(20,32,90,.85) 45%,rgba(30,30,55,.82) 100%),url("hero.jpg") center/cover no-repeat,#1c2a5a}
-.topbar{padding:22px 0}
-.topbar .wrap{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.55rem}
-.brand .i{color:var(--blue-light);font-size:1.5em}
-.nav{display:flex;gap:28px;margin:0;padding:0;list-style:none}
-.nav a{text-decoration:none;font-size:1.05rem;opacity:.9}
-.nav a:hover{opacity:1}
-.nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.hero-body{flex:1;display:flex;align-items:center;padding:40px 0 90px}
-.hero h1{font-size:clamp(2.4rem,4.6vw,4.2rem);font-weight:700;line-height:1.12;margin:0 0 26px;color:var(--blue-light)}
-.hero h1 .br{display:none}
-@media (min-width:1100px){.hero h1 .br{display:inline}}
-.hero h1 b{color:var(--white)}
-.hero .tag{font-size:1.3rem;font-weight:700;margin:0 0 2px}
-.hero .phone{font-size:1.3rem;margin:0 0 36px;opacity:.95}
-.hero .phone a{text-decoration:none}
-.actions{display:flex;flex-direction:column;gap:14px;max-width:480px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 22px;border-radius:999px;border:0;
-  font:inherit;font-weight:600;font-size:1.05rem;text-decoration:none;cursor:pointer;color:var(--white);background:var(--blue)}
-.btn:hover{background:var(--blue-dark)}
-.btn.green{background:var(--green)}.btn.green:hover{background:var(--green-dark)}
-.btn.white{background:var(--white);color:var(--blue-dark);border:2px solid transparent}
-.btn.white:hover{background:var(--blue-pale);border-color:var(--blue-light)}
-.pop{position:relative}
-.pop .card{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:min(440px,92vw);
-  background:var(--white);color:var(--ink);border-radius:12px;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.35);font-weight:400;font-size:.98rem;line-height:1.6;text-align:left}
-.pop:hover .card,.pop:focus-within .card,.pop.open .card{display:block}
-.card h4{margin:0 0 12px;color:var(--blue-dark);font-size:1.25rem;line-height:1.3}
-.rates{width:100%;border-collapse:collapse}
-.rates td{padding:9px 0;border-bottom:1px solid #E5E7EB;vertical-align:top}
-.rates td:first-child{font-weight:600;padding-right:14px}
-.rates td:last-child{text-align:right;white-space:nowrap}
+/* Header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.brand .mark{width:30px;height:30px;border-radius:7px;background:var(--ink);display:grid;place-items:center;color:var(--volt)}
+.brand .mark .i{width:18px;height:18px;stroke-width:2.4}
+.brand small{display:block;font-weight:500;font-size:.78rem;color:var(--ink-3);letter-spacing:0}
+.nav{display:flex;gap:24px;margin-left:8px}
+.nav a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.98rem;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--volt)}
+.top .call{margin-left:auto;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem;white-space:nowrap}
+.top .call .i{color:var(--volt-dark)}
+.top .call span{font-weight:500;color:var(--ink-3);font-size:.85rem}
+
+/* Hero */
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.9fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.025em;max-width:16ch}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--volt) 58%);color:inherit;padding:0 .08em}
+.hero .lede{margin-top:22px;font-size:1.15rem;color:var(--ink-2);max-width:54ch}
+.hero .facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600;font-size:.98rem}
+.hero .facts li{display:flex;align-items:center;gap:8px}
+.hero .facts .i{color:var(--volt-dark);stroke-width:2.6}
+.actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;line-height:1.2}
+.btn:hover{background:#000;border-color:#000}
+.btn.volt{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.btn.volt:hover{background:var(--volt-dark);border-color:var(--volt-dark)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--band)}
+
+/* Dispatch card */
+.card{background:var(--ink);color:#fff;border-radius:14px;padding:30px 30px 26px;box-shadow:0 24px 50px -24px rgba(21,25,30,.5)}
+.card .label{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.6);text-transform:none}
+.card .num{display:block;font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.02em;color:#fff;text-decoration:none;margin:4px 0 2px}
+.card .num:hover{color:var(--volt)}
+.card .sub{color:rgba(255,255,255,.75);font-size:.98rem}
+.card hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:22px 0}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:.98rem}
+.card dt{color:rgba(255,255,255,.6);font-weight:500}
+.card dd{margin:0;font-weight:600}
+.card .volt{color:var(--volt)}
+
+/* Services */
+.groups{display:grid;gap:56px;margin-top:40px}
+.group h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:3px solid var(--ink);margin-bottom:26px}
+.group h3 .i{color:var(--volt-dark);stroke-width:2.4}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 40px}
+.svc h4{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.svc li{position:relative;padding-left:18px;color:var(--ink-2);margin:5px 0;line-height:1.45}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--volt-dark)}
+.svc li.more{color:var(--ink-3);font-style:italic}
+.svc li.more::before{display:none}
+.svc .sub{margin-top:14px;font-weight:600;font-size:.95rem}
+.svc .sub span{display:block;font-weight:400;color:var(--ink-3);font-size:.9rem}
+.svc .fn{margin-top:12px;font-size:.88rem;color:var(--ink-3)}
+
+/* Inspections */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;margin-top:8px}
+.note{background:var(--steel-light);border-left:4px solid var(--steel);padding:22px 24px;border-radius:0 10px 10px 0;color:var(--ink-2)}
+.note h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.list2{display:grid;gap:8px;margin-top:18px}
+.list2 li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2)}
+.list2 .i{color:var(--volt-dark);margin-top:.3em;stroke-width:2.6}
+
+/* About */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about p{color:var(--ink-2);font-size:1.05rem}
+.about p + p{margin-top:14px}
+.creds{display:grid;gap:14px}
+.creds li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.creds .i{font-size:1.4rem;color:var(--volt-dark);margin-top:2px}
+.creds b{display:block;font-weight:700}
+.creds span{color:var(--ink-3);font-size:.95rem}
+
+/* Contact */
+.contact{padding:80px 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.contact .big{display:block;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin:12px 0 6px}
+.contact .big:hover{color:var(--steel)}
+.contact .meta{color:var(--ink-2);display:grid;gap:8px;margin-top:22px}
+.contact .meta li{display:flex;gap:10px;align-items:center}
+.contact .meta .i{color:var(--volt-dark)}
+.contact .meta a{color:var(--ink);text-decoration:none}
+.contact .meta a:hover{text-decoration:underline}
+.contact .panel{border:1px solid var(--line);border-radius:14px;padding:30px}
+.contact .panel h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.contact .panel p{color:var(--ink-2);margin-bottom:20px}
+.contact .panel .btn{width:100%;justify-content:center}
+.contact .panel .btn + .btn{margin-top:10px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink-3);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center}
+footer b{color:var(--ink)}
+
+/* Rate card dialog */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(560px,92vw);width:100%;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(21,25,30,.55)}
+.dlg{padding:30px 30px 26px}
+.dlg header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.dlg h3{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.dlg .x{border:0;background:var(--band);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;line-height:1;color:var(--ink)}
+.rates{width:100%;border-collapse:collapse;font-size:.98rem}
+.rates td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.rates td:first-child{font-weight:600;padding-right:16px}
+.rates td:last-child{text-align:right;white-space:nowrap;color:var(--ink-2)}
 .rates tr:last-child td{border-bottom:0}
-.card small{display:block;margin-top:10px;color:var(--grey-light);font-size:.85rem;line-height:1.45}
+.dlg small{display:block;margin-top:14px;color:var(--ink-3);font-size:.86rem;line-height:1.5}
 
-/* ---------- Trust strip ---------- */
-.trust{background:var(--blue-pale);padding:60px 0}
-.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;text-align:center}
-.trust .i{font-size:3.6rem;color:var(--blue)}
-.trust h3{font-size:1.35rem;font-weight:600;margin:8px 0 6px}
-.trust p{margin:0;color:var(--grey)}
-.trust a{display:block;margin-top:14px;color:var(--blue-dark);font-weight:600;text-decoration:none}
-.trust a:hover{text-decoration:underline}
-
-/* ---------- About ---------- */
-.about{padding:76px 0 80px}
-.about .lead{max-width:1120px;margin:0 auto 40px;text-align:center;font-size:1.2rem;color:var(--grey)}
-.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;max-width:1120px;margin:0 auto}
-.value{background:var(--blue-pale);border-radius:10px;padding:26px 30px;display:flex;gap:16px}
-.value .i{font-size:1.7rem;color:var(--blue);margin-top:2px}
-.value h3{margin:0 0 4px;font-size:1.15rem;font-weight:600}
-.value p{margin:0;color:var(--grey)}
-
-/* ---------- Services ---------- */
-.services{background:linear-gradient(180deg,var(--blue-pale2) 0%,var(--blue-pale) 60%,#F8FAFF 100%);padding:76px 0 60px}
-.services h2{margin-bottom:56px}
-.services h3.group{font-size:clamp(1.7rem,3vw,2.2rem);text-align:center;margin:0 0 54px;display:flex;align-items:center;justify-content:center;gap:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px;margin-bottom:80px}
-.svc{background:var(--white);border-radius:12px;padding:30px;box-shadow:0 2px 10px rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.08)}
-.svc:hover{box-shadow:0 14px 34px rgba(59,130,246,.18)}
-.svc .i{font-size:2.3rem;color:var(--blue);display:block;margin-bottom:22px}
-.svc h4{margin:0 0 12px;font-size:1.4rem;font-weight:600;line-height:1.3}
-.svc ul{margin:0;padding-left:22px;color:var(--grey)}
-.svc li{margin:6px 0}
-.svc .fn{font-style:italic;color:var(--grey-light);font-size:.9rem;margin:16px 0 0}
-.svc h5{margin:22px 0 8px;font-size:1.05rem;font-weight:600;color:var(--ink)}
-.svc .tool{margin:0 0 10px;font-weight:600}
-.svc .tool span{display:block;font-weight:400;color:var(--grey-light);font-size:.9rem}
-.services .note{text-align:center;max-width:1100px;margin:-30px auto 0;color:var(--grey);font-size:1rem}
-
-/* ---------- Contact ---------- */
-.contact{background:var(--blue);color:var(--white);padding:76px 0}
-.contact .items{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;font-size:1.2rem}
-.contact .item{display:flex;align-items:center;gap:14px}
-.contact .item .i{font-size:1.5rem}
-.contact a{text-decoration:none}
-.contact a:hover{text-decoration:underline}
-.contact small{display:block;font-size:.95rem;opacity:.9}
-
-/* ---------- Footer ---------- */
-.foot{background:var(--black);color:var(--white);text-align:center;padding:48px 0 40px}
-.foot .brand{justify-content:center;font-size:1.4rem;margin-bottom:16px}
-.foot p{margin:0;color:#9CA3AF}
-
-/* ---------- Scroll-to-top ---------- */
-.totop{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--blue);color:var(--white);
-  border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;cursor:pointer;font-size:1.5rem;z-index:30}
+/* To top */
+.totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:30}
 .totop.show{display:flex}
-.totop:hover{background:var(--blue-dark)}
 
-@media (max-width:640px){
-  .brand{font-size:1.15rem}
-  .topbar .wrap{gap:14px}
-  .nav{gap:18px}
-  .hero-body{padding:40px 0 70px}
-  .grid{gap:24px;margin-bottom:60px}
-  .totop{right:16px;bottom:16px}
+@media (max-width:900px){
+  .hero .wrap,.split,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:36px}
+  .nav{display:none}
+  .top .call span{display:none}
+  section{padding:56px 0}
+  .hero{padding:48px 0}
+}
+@media (max-width:560px){
+  .brand small{display:none}
+  .top .call{font-size:.95rem}
+  .actions .btn{width:100%;justify-content:center}
 }
 </style>
 </head>
 <body>
 
-<!-- ================= HERO ================= -->
-<header class="hero" id="top">
-  <div class="topbar">
-    <div class="wrap">
-      <a class="brand" href="#top"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Ionsite Electrical and Technical Services</a>
-      <nav><ul class="nav">
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul></nav>
-    </div>
-  </div>
-
-  <div class="hero-body">
-    <div class="wrap">
-      <h1>Powering Your <b>Life</b>.<br class="br"> Protecting What <b>Matters</b>.</h1>
-      <p class="tag">Safe. Reliable. 24/7.</p>
-      <p class="phone"><a href="tel:647-561-3789">647-561-3789</a> (GTA office)</p>
-
-      <div class="actions">
-        <a class="btn" href="#contact">Get Free Quote on New Installs
-          <svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></a>
-
-        <a class="btn green" href="https://calendly.com/ionsitetech" target="_blank" rel="noopener">Book a Consulting Call
-          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></a>
-
-        <div class="pop">
-          <a class="btn" href="#contact" aria-describedby="rental-info">Rental Property Electrical Inspections
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></a>
-          <div class="card" id="rental-info" role="tooltip">
-            Electrical Safety Inspection for Municipal Rental By-law Compliance. A successful electrical safety inspection includes a complete report and a signed form that you can present to the municipality, demonstrating that a visual inspection was done by a licensed master electrician and, based on that, your rental unit complies with Ontario Electrical Safety Code regulations. If there is a need to upgrade or repair electrical wiring, it is up to the homeowner to decide whether to engage with Ionsite ETS to make the necessary changes or choose another contractor or do it themselves.
-          </div>
-        </div>
-
-        <div class="pop">
-          <button class="btn white" type="button" aria-expanded="false" aria-controls="rate-card">Rate Card
-            <svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
-          <div class="card" id="rate-card">
-            <h4>Our No B.S./No Surprises Standard Services Rate Card</h4>
-            <table class="rates">
-              <tr><td>Standard Residential (Weekdays)</td><td>$125/hour</td></tr>
-              <tr><td>Commercial Projects</td><td>$140/hour</td></tr>
-              <tr><td>After-Hours / Emergency Service</td><td>$200/hour (1st hr),<br>$150/hour after</td></tr>
-              <tr><td>Service Call Fee (includes first 30 min)</td><td>$125 flat</td></tr>
-              <tr><td>Panel Upgrades</td><td>Starting at $1,800</td></tr>
-              <tr><td>EV Charger Installation</td><td>Starting at $900</td></tr>
-              <tr><td>Home Electrical Safety Inspection</td><td>$250 flat</td></tr>
-              <tr><td>Standby/On-Call Engagement</td><td>4-hour minimum daily charge</td></tr>
-            </table>
-            <small>*Standby/On-Call: A 4-hour minimum daily charge applies when contracted and placed on standby or on-call status, regardless of workload. This ensures availability and commitment to your project during periods of low or delayed activity.</small>
-          </div>
-        </div>
-      </div>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ionsite Electrical and Technical Services, home">
+      <span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+      <span>Ionsite<small>Electrical and Technical Services</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#inspections">Inspections</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call" href="tel:647-561-3789"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>647-561-3789 <span>Call or text</span></a>
   </div>
 </header>
 
-<!-- ================= TRUST STRIP ================= -->
-<section class="trust" aria-label="Why choose us">
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
   <div class="wrap">
     <div>
-      <svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <h3>Licensed &amp; Insured</h3>
-      <p>Fully certified professionals you can trust</p>
-      <a href="#contact">ESA/ECRA - Electrical Contractor #7015711</a>
+      <h1>Licensed electrical contractor for Oshawa, Durham and the <mark>GTA</mark>.</h1>
+      <p class="lede">Commercial, institutional and residential electrical work, done safely and to code by a licensed master electrician. Reasonable rates, dependable service, 24-hour urgent response.</p>
+      <ul class="facts">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ESA/ECRA Electrical Contractor #7015711</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Licensed master electrician</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Fully insured in Ontario</li>
+      </ul>
+      <div class="actions">
+        <a class="btn volt" href="#contact">Get a free quote on new installs</a>
+        <a class="btn" href="https://calendly.com/ionsitetech" target="_blank" rel="noopener">Book a consulting call</a>
+        <button class="btn ghost" type="button" data-open-rates>See the rate card</button>
+      </div>
     </div>
+
+    <aside class="card" aria-label="How to reach us">
+      <p class="label">24-hour urgent service</p>
+      <a class="num" href="tel:647-561-3789">647-561-3789</a>
+      <p class="sub">GTA office. Call or text, leave a message if we are on a job.</p>
+      <hr>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:info@ionsite.ca" style="color:#fff;text-decoration:none">info@ionsite.ca</a></dd>
+        <dt>Based in</dt><dd>Oshawa, Ontario</dd>
+        <dt>Serving</dt><dd>Durham Region and the GTA</dd>
+        <dt>Standby</dt><dd><span class="volt">4-hour minimum</span> daily charge when on call</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2>Electrical and technical services</h2>
+    <p class="intro">A full range of electrical contracting plus the technical services that go with it. Email, call or text to ask about anything not listed.</p>
+
+    <div class="groups">
+
+      <div class="group">
+        <h3><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Residential</h3>
+        <div class="cols">
+          <div class="svc">
+            <h4>Residential electrical</h4>
+            <ul><li>Repairs and troubleshooting</li><li>Electrical inspections</li><li>Circuit breaker panel upgrades</li><li>Outlets, switches and receptacles</li><li>Ceiling fans</li><li>Electric vehicle chargers</li><li>Smoke and CO2 detectors</li><li class="more">and more</li></ul>
+          </div>
+          <div class="svc">
+            <h4>Electrical site inspection</h4>
+            <ul><li>Pre-purchase inspections</li><li>Safety assessments</li><li>Code compliance reviews</li><li>Upgrade recommendations</li><li class="more">and more</li></ul>
+          </div>
+          <div class="svc">
+            <h4>Consulting (electrical)</h4>
+            <ul><li>Electrical inspection for rental by-law compliance</li><li>ESA plan review documents</li><li>Service layouts and duct banks</li><li class="more">and more</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Business, institutional and property management</h3>
+        <div class="cols">
+          <div class="svc">
+            <h4>Commercial electrical</h4>
+            <ul><li>Office lighting solutions</li><li>Emergency and exit lighting</li><li>Data and communication cabling</li><li>Offices, storefronts and retail</li><li class="more">and more</li></ul>
+          </div>
+          <div class="svc">
+            <h4>Institutional electrical</h4>
+            <ul><li>Lighting solutions and retrofits</li><li>Electrical maintenance and repairs</li><li>Electrical inspections and code compliance</li><li>Data and communication infrastructure</li><li>Security and access control systems</li><li class="more">and more</li></ul>
+          </div>
+          <div class="svc">
+            <h4>Property management</h4>
+            <ul><li>Electrical maintenance</li><li>Electrical upgrades</li><li>Economical B2B packages</li><li>Emergency services</li><li class="more">and more</li></ul>
+          </div>
+          <div class="svc">
+            <h4>Site inspection and contract monitoring</h4>
+            <ul><li>Electrical construction</li><li>Municipal water projects</li><li>Energy sector projects</li><li>Institutional projects</li><li class="more">and more</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Technical services</h3>
+        <div class="cols">
+          <div class="svc">
+            <h4>Drafting and design</h4>
+            <ul><li>Electrical drafting</li><li>Floorplan layouts</li><li>Residential and commercial</li><li>Industrial automation experience</li><li>Drafting for nuclear*</li><li>Online wiring for nuclear*</li><li>Technical documentation</li><li class="more">and more</li></ul>
+            <p class="fn">*Nuclear contracts are subject to conflict of interest and security guidelines.</p>
+          </div>
+          <div class="svc">
+            <h4>Technical writing</h4>
+            <ul><li>Electrical automation</li><li>Technical manuals</li><li>Instructional and user guides</li><li>Assembly documentation</li><li>System design documentation</li><li>Operating procedures</li><li>Training materials</li><li>Instructional inserts</li><li>Brochures</li></ul>
+            <p class="sub">Adobe Technical Communications Suite<span>FrameMaker, RoboHelp and Captivate</span></p>
+            <p class="sub">Adobe Creative Cloud<span>Illustrator, Photoshop, InDesign, Premiere Pro, Acrobat and more</span></p>
+          </div>
+          <div class="svc">
+            <h4>Realtor solutions</h4>
+            <ul><li>3D virtual reality tours</li><li>Professional photography</li><li>Property videography</li><li>Floor plans and layouts</li><li class="more">and more</li></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Inspections -->
+<section id="inspections" class="band">
+  <div class="wrap">
+    <p class="kicker">Rental properties</p>
+    <h2>Electrical safety inspections for rental by-law compliance</h2>
+    <div class="split">
+      <div>
+        <p class="intro">Municipalities in Durham and the GTA require landlords to show that rental units meet the Ontario Electrical Safety Code. We do the visual inspection and give you what the municipality asks for.</p>
+        <ul class="list2">
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>A complete written report of the inspection</li>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>A signed form you can present to the municipality, confirming a visual inspection by a licensed master electrician</li>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Flat rate of $250 for a home electrical safety inspection</li>
+        </ul>
+        <div class="actions">
+          <a class="btn volt" href="#contact">Book an inspection</a>
+        </div>
+      </div>
+      <div class="note">
+        <h3>If something needs fixing</h3>
+        <p>If the inspection finds wiring that should be upgraded or repaired, the decision is yours. You can have Ionsite make the changes, bring in another contractor, or do the work yourself. The inspection report stands either way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+  <div class="wrap">
     <div>
-      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-      <h3>24/7 Service</h3>
-      <p>Emergency support whenever you need it</p>
+      <p class="kicker">Who we are</p>
+      <h2>An Oshawa electrical contractor, fully licensed and insured in Ontario</h2>
+      <p>Ionsite Electrical and Technical Services is a trusted provider of electrical solutions across the Greater Toronto Area and Durham Region. Our licensed professionals bring decades of combined experience in residential, commercial and institutional electrical work.</p>
+      <p>We keep it simple: clear pricing, work done to code, and a direct line to the person doing the job.</p>
     </div>
+    <ul class="creds">
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><b>Licensed and insured</b><span>ESA/ECRA Electrical Contractor #7015711. Master electrician on every job.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>24-hour urgent service</b><span>Emergency support whenever you need it.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg><div><b>Guaranteed work</b><span>100% satisfaction guaranteed on all services.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><div><b>No surprises pricing</b><span>Standard rates published up front. <a href="#" data-open-rates>See the rate card</a>.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="band contact">
+  <div class="wrap">
     <div>
-      <svg class="i" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
-      <h3>Guaranteed Work</h3>
-      <p>100% satisfaction guaranteed on all services</p>
+      <p class="kicker">Contact</p>
+      <h2>Tell us about the job</h2>
+      <a class="big" href="tel:647-561-3789">647-561-3789</a>
+      <p class="intro">GTA office. Call or text, and leave a message if we are on site.</p>
+      <ul class="meta">
+        <li><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg><a href="mailto:info@ionsite.ca">info@ionsite.ca</a></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Oshawa, Ontario. Serving Durham Region and the GTA.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Prefer to pick a time?</h3>
+      <p>Book a consulting call and we will go over the scope, timing and a rough cost before anyone rolls a truck.</p>
+      <a class="btn" href="https://calendly.com/ionsitetech" target="_blank" rel="noopener">Book a consulting call</a>
+      <a class="btn ghost" href="mailto:info@ionsite.ca?subject=Quote%20request">Email a quote request</a>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section class="about" id="about">
+</main>
+
+<footer>
   <div class="wrap">
-    <h2><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Who We Are</h2>
-    <p class="lead">Ionsite Electrical and Technical Services is a trusted leader in electrical solutions, serving the Greater Toronto Area with excellence and dedication. Our team of licensed professionals brings decades of combined experience in residential, commercial, and institutional electrical services.</p>
-    <div class="values">
-      <div class="value"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><div><h3>Expert Team</h3><p>Licensed professionals with extensive industry experience</p></div></div>
-      <div class="value"><svg class="i" viewBox="0 0 24 24"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88z"/></svg><div><h3>Quality Service</h3><p>Commitment to excellence in every project</p></div></div>
-      <div class="value"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><div><h3>Innovation</h3><p>Modern solutions for today's electrical needs</p></div></div>
-      <div class="value"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><h3>Customer Focus</h3><p>Your satisfaction is our top priority</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section class="services" id="services">
-  <div class="wrap">
-    <h2>Our Services</h2>
-
-    <h3 class="group"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Residential Services</h3>
-    <div class="grid">
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M12 17v5M5 8h14l-1 5a6 6 0 0 1-12 0z"/></svg>
-        <h4>Residential Electrical</h4>
-        <ul><li>Repairs and Troubleshooting</li><li>Electrical Inspections</li><li>Circuit Breaker Panel Upgrades</li><li>Outlets, Switches &amp; Receptacles</li><li>Ceiling Fans</li><li>Electric Vehicle Charger</li><li>Smoke &amp; CO2 Detectors</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <h4>Electrical Site Inspection</h4>
-        <ul><li>Pre-purchase Inspections</li><li>Safety Assessments</li><li>Code Compliance Reviews</li><li>Upgrade Recommendations</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-        <h4>Consulting (Electrical)</h4>
-        <ul><li>Electrical Inspection (Rental By-law Compliance)</li><li>ESA Plan Review Docs</li><li>Service layouts, Duct Banks</li><li>and more...</li></ul>
-      </article>
-    </div>
-
-    <h3 class="group"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>B2B Services*</h3>
-    <div class="grid">
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
-        <h4>Commercial Electrical</h4>
-        <ul><li>Office Lighting Solutions</li><li>Emergency and Exit Lighting</li><li>Data and Communication Cabling</li><li>Office, Store Fronts, Retail</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/><circle cx="12" cy="11" r="1.5"/></svg>
-        <h4>Institutional Electrical</h4>
-        <ul><li>Lighting Solutions/Retrofits</li><li>Electrical Maintenance/Repairs</li><li>Electrical Inspections/Code Compliance</li><li>Data &amp; Communication Infrastructure</li><li>Security &amp; Access Control Systems</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM2 22h20M6 12H4a2 2 0 0 0-2 2v8M18 9h2a2 2 0 0 1 2 2v11M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
-        <h4>Property Management Solutions</h4>
-        <ul><li>Electrical maintenance</li><li>Electrical Upgrades</li><li>Economical B2B Packages</li><li>Emergency Services</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1zM4 15v-3a8 8 0 0 1 16 0v3M10 4.5V2h4v2.5"/></svg>
-        <h4>Electrical Site Inspection and Contract Monitoring</h4>
-        <ul><li>Electrical Construction</li><li>Municipal Water Projects</li><li>Energy Sector Projects</li><li>Institutional Projects</li><li>and more...</li></ul>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-        <h4>Electrical and Technical Drafting and Design</h4>
-        <ul><li>Electrical Drafting</li><li>Floorplan Layouts</li><li>Residential/Commercial</li><li>Industrial Automation Experience</li><li>Drafting for Nuclear*</li><li>Online Wiring for Nuclear*</li><li>Technical Documentation</li><li>and more...</li></ul>
-        <p class="fn">*Nuclear contracts are subject to conflict of interest and security guidelines.</p>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-        <h4>Technical Writing</h4>
-        <ul><li>Electrical Automation</li><li>Technical Manuals</li><li>Instructional/User Guides</li><li>Assembly Documentation</li><li>System Design Documentation</li><li>Operating Procedures</li><li>Training Materials</li><li>Instructional Inserts</li><li>Brochures</li></ul>
-        <h5>Software Tools</h5>
-        <p class="tool">Adobe Technical Communications Suite<span>(Framemaker, RoboHelp &amp; Captivate)</span></p>
-        <p class="tool">Adobe Creative Cloud<span>(Illustrator, Photoshop, InDesign, Premiere Pro, Acrobat, etc.)</span></p>
-      </article>
-      <article class="svc">
-        <svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <h4>Realtor Solutions</h4>
-        <ul><li>3D Virtual Reality Tours</li><li>Professional Photography</li><li>Property Videography</li><li>Floor Plans &amp; Layouts</li><li>and more...</li></ul>
-      </article>
-    </div>
-
-    <p class="note">* A 4-hour minimum daily charge applies when contracted and placed on standby or on-call status, regardless of workload. This ensures availability and commitment to your project during periods of low or delayed activity.</p>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Contact Us</h2>
-    <div class="items">
-      <div class="item"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <div><a href="tel:647-561-3789">647-561-3789</a> (GTA office)<small>(Leave a message)</small></div></div>
-      <div class="item"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-        <a href="mailto:info@ionsite.ca">info@ionsite.ca</a></div>
-      <div class="item"><svg class="i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>Oshawa, Ontario</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="foot">
-  <div class="wrap">
-    <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Ionsite Electrical and Technical Services</div>
+    <p><b>Ionsite Electrical and Technical Services</b> · ESA/ECRA #7015711 · Oshawa, Ontario</p>
     <p>© <span id="year">2026</span> All rights reserved.</p>
   </div>
 </footer>
 
-<button class="totop" id="totop" type="button" aria-label="Back to top">
-  <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
+<!-- Rate card -->
+<dialog id="rates">
+  <div class="dlg">
+    <header>
+      <h3>Our No B.S. / No Surprises Standard Services Rate Card</h3>
+      <button class="x" type="button" data-close-rates aria-label="Close">×</button>
+    </header>
+    <table class="rates">
+      <tr><td>Standard residential (weekdays)</td><td>$125/hour</td></tr>
+      <tr><td>Commercial projects</td><td>$140/hour</td></tr>
+      <tr><td>After-hours / emergency service</td><td>$200/hour first hour,<br>$150/hour after</td></tr>
+      <tr><td>Service call fee (includes first 30 min)</td><td>$125 flat</td></tr>
+      <tr><td>Panel upgrades</td><td>Starting at $1,800</td></tr>
+      <tr><td>EV charger installation</td><td>Starting at $900</td></tr>
+      <tr><td>Home electrical safety inspection</td><td>$250 flat</td></tr>
+      <tr><td>Standby / on-call engagement</td><td>4-hour minimum daily charge</td></tr>
+    </table>
+    <small>Standby / on-call: a 4-hour minimum daily charge applies when contracted and placed on standby or on-call status, regardless of workload. This ensures availability and commitment to your project during periods of low or delayed activity.</small>
+  </div>
+</dialog>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function(){
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Back-to-top button
+  var dlg = document.getElementById('rates');
+  document.querySelectorAll('[data-open-rates]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); dlg.showModal(); });
+  });
+  document.querySelector('[data-close-rates]').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   var top = document.getElementById('totop');
-  addEventListener('scroll', function(){ top.classList.toggle('show', scrollY > 400); }, {passive:true});
+  addEventListener('scroll', function(){ top.classList.toggle('show', scrollY > 500); }, {passive:true});
   top.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
-
-  // Rate Card: click/tap toggles (hover also works on desktop via CSS)
-  var rate = document.querySelector('.pop button');
-  rate.addEventListener('click', function(){
-    var open = rate.parentNode.classList.toggle('open');
-    rate.setAttribute('aria-expanded', open);
-  });
-  document.addEventListener('click', function(e){
-    if (!rate.parentNode.contains(e.target)) { rate.parentNode.classList.remove('open'); rate.setAttribute('aria-expanded','false'); }
-  });
 })();
 </script>
 </body>
