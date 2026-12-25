@@ -89,20 +89,22 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:14px}
 .svc .sub span{display:block;font-weight:400;color:var(--ink-3);font-size:.9rem}
 .svc .fn{margin-top:12px;font-size:.88rem;color:var(--ink-3)}
 
-/* Technical services expander */
-.tech{border:1px solid var(--line);border-radius:12px;background:var(--band)}
-.tech summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px}
-.tech summary::-webkit-details-marker{display:none}
-.tech-head{display:flex;align-items:flex-start;gap:12px;color:var(--ink-2);line-height:1.5}
-.tech-head .i{color:var(--volt-dark);font-size:1.3rem;margin-top:2px;stroke-width:2.2}
-.tech-head b{color:var(--ink)}
-.tech-btn{flex:none;background:#fff}
-.tech .hide{display:none}
-.tech[open] .show{display:none}
-.tech[open] .hide{display:inline}
-.tech-body{padding:6px 26px 30px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 12px 12px}
-.tech-body .cols{padding-top:26px;grid-template-columns:repeat(auto-fit,minmax(240px,420px))}
-@media (max-width:720px){.tech summary{flex-direction:column;align-items:stretch}.tech-btn{justify-content:center}}
+/* Collapsible service groups */
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--band)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px}
+.acc summary::-webkit-details-marker{display:none}
+.acc-head{display:flex;align-items:flex-start;gap:14px;color:var(--ink-2);line-height:1.5}
+.acc-head .i{color:var(--volt-dark);font-size:1.4rem;margin-top:1px;stroke-width:2.2}
+.acc-head b{display:block;color:var(--ink);font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
+.acc-btn{flex:none;background:#fff}
+.acc .hide{display:none}
+.acc[open] .show{display:none}
+.acc[open] .hide{display:inline}
+.acc-body{padding:6px 26px 30px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 12px 12px}
+.acc-body .cols{padding-top:26px}
+.acc-body .cols.two{grid-template-columns:repeat(auto-fit,minmax(240px,420px))}
+.groups{gap:16px;margin-top:34px}
+@media (max-width:720px){.acc summary{flex-direction:column;align-items:stretch}.acc-btn{justify-content:center}}
 
 /* Inspections */
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;margin-top:8px}
@@ -237,9 +239,16 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
 
     <div class="groups">
 
-      <div class="group">
-        <h3><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Residential</h3>
-        <div class="cols">
+      <details class="acc">
+        <summary>
+          <span class="acc-head">
+            <svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span><b>Residential</b>Repairs, panel upgrades, EV chargers, inspections and electrical consulting for homeowners and landlords.</span>
+          </span>
+          <span class="btn ghost acc-btn"><span class="show">Show residential services</span><span class="hide">Hide residential services</span></span>
+        </summary>
+        <div class="acc-body">
+<div class="cols">
           <div class="svc">
             <h4>Residential electrical</h4>
             <ul><li>Repairs and troubleshooting</li><li>Electrical inspections</li><li>Circuit breaker panel upgrades</li><li>Outlets, switches and receptacles</li><li>Ceiling fans</li><li>Electric vehicle chargers</li><li>Smoke and CO2 detectors</li><li class="more">and more</li></ul>
@@ -253,11 +262,19 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
             <ul><li>Electrical inspection for rental by-law compliance</li><li>ESA plan review documents</li><li>Service layouts and duct banks</li><li class="more">and more</li></ul>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="group">
-        <h3><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Business, institutional and property management</h3>
-        <div class="cols">
+      <details class="acc">
+        <summary>
+          <span class="acc-head">
+            <svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span><b>Commercial, institutional and property management</b>Offices, retail, institutions and managed properties. Lighting, maintenance, cabling, site inspection and contract monitoring.</span>
+          </span>
+          <span class="btn ghost acc-btn"><span class="show">Show commercial services</span><span class="hide">Hide commercial services</span></span>
+        </summary>
+        <div class="acc-body">
+<div class="cols">
           <div class="svc">
             <h4>Commercial electrical</h4>
             <ul><li>Office lighting solutions</li><li>Emergency and exit lighting</li><li>Data and communication cabling</li><li>Offices, storefronts and retail</li><li class="more">and more</li></ul>
@@ -275,18 +292,19 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
             <ul><li>Electrical construction</li><li>Municipal water projects</li><li>Energy sector projects</li><li>Institutional projects</li><li class="more">and more</li></ul>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <details class="tech">
+      <details class="acc">
         <summary>
-          <span class="tech-head">
+          <span class="acc-head">
             <svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-            <span><b>Also available: technical services.</b> Electrical drafting and design, and technical writing.</span>
+            <span><b>Also available: technical services</b>Electrical drafting and design, and technical writing.</span>
           </span>
-          <span class="btn ghost tech-btn"><span class="show">Show technical services</span><span class="hide">Hide technical services</span></span>
+          <span class="btn ghost acc-btn"><span class="show">Show technical services</span><span class="hide">Hide technical services</span></span>
         </summary>
-        <div class="tech-body">
-        <div class="cols">
+        <div class="acc-body">
+<div class="cols two">
           <div class="svc">
             <h4>Drafting and design</h4>
             <ul><li>Electrical drafting</li><li>Floorplan layouts</li><li>Residential and commercial</li><li>Industrial automation experience</li><li>Drafting for nuclear*</li><li>Online wiring for nuclear*</li><li>Technical documentation</li><li class="more">and more</li></ul>
@@ -412,6 +430,13 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
   });
   document.querySelector('[data-close-rates]').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  // Service groups: only one open at a time
+  var accs = document.querySelectorAll('details.acc');
+  accs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open) accs.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
   var top = document.getElementById('totop');
   addEventListener('scroll', function(){ top.classList.toggle('show', scrollY > 500); }, {passive:true});
   top.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
