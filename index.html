@@ -89,6 +89,21 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:14px}
 .svc .sub span{display:block;font-weight:400;color:var(--ink-3);font-size:.9rem}
 .svc .fn{margin-top:12px;font-size:.88rem;color:var(--ink-3)}
 
+/* Technical services expander */
+.tech{border:1px solid var(--line);border-radius:12px;background:var(--band)}
+.tech summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px}
+.tech summary::-webkit-details-marker{display:none}
+.tech-head{display:flex;align-items:flex-start;gap:12px;color:var(--ink-2);line-height:1.5}
+.tech-head .i{color:var(--volt-dark);font-size:1.3rem;margin-top:2px;stroke-width:2.2}
+.tech-head b{color:var(--ink)}
+.tech-btn{flex:none;background:#fff}
+.tech .hide{display:none}
+.tech[open] .show{display:none}
+.tech[open] .hide{display:inline}
+.tech-body{padding:6px 26px 30px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 12px 12px}
+.tech-body .cols{padding-top:26px;grid-template-columns:repeat(auto-fit,minmax(240px,420px))}
+@media (max-width:720px){.tech summary{flex-direction:column;align-items:stretch}.tech-btn{justify-content:center}}
+
 /* Inspections */
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;margin-top:8px}
 .note{background:var(--steel-light);border-left:4px solid var(--steel);padding:22px 24px;border-radius:0 10px 10px 0;color:var(--ink-2)}
@@ -262,8 +277,15 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
         </div>
       </div>
 
-      <div class="group">
-        <h3><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Technical services</h3>
+      <details class="tech">
+        <summary>
+          <span class="tech-head">
+            <svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            <span><b>Also available: technical services.</b> Electrical drafting and design, and technical writing.</span>
+          </span>
+          <span class="btn ghost tech-btn"><span class="show">Show technical services</span><span class="hide">Hide technical services</span></span>
+        </summary>
+        <div class="tech-body">
         <div class="cols">
           <div class="svc">
             <h4>Drafting and design</h4>
@@ -276,12 +298,9 @@ dialog::backdrop{background:rgba(21,25,30,.55)}
             <p class="sub">Adobe Technical Communications Suite<span>FrameMaker, RoboHelp and Captivate</span></p>
             <p class="sub">Adobe Creative Cloud<span>Illustrator, Photoshop, InDesign, Premiere Pro, Acrobat and more</span></p>
           </div>
-          <div class="svc">
-            <h4>Realtor solutions</h4>
-            <ul><li>3D virtual reality tours</li><li>Professional photography</li><li>Property videography</li><li>Floor plans and layouts</li><li class="more">and more</li></ul>
-          </div>
         </div>
-      </div>
+        </div>
+      </details>
 
     </div>
   </div>
