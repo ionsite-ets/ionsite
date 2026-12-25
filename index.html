@@ -18,7 +18,8 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica N
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue-light);outline-offset:3px}
 svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
-.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(24px,5.5vw,120px)} .hero .wrap{width:100%;max-width:none;padding:0 clamp(24px,7.5vw,170px)}
+.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(24px,5.5vw,120px)}
+.hero .wrap{width:100%;max-width:none;padding:0 clamp(24px,7.5vw,170px)}
 h2{font-size:clamp(2rem,3.5vw,2.6rem);font-weight:700;margin:0 0 20px;text-align:center;line-height:1.2}
 h2 .i,h3 .i{color:var(--blue);margin-right:10px}
 
@@ -26,17 +27,20 @@ h2 .i,h3 .i{color:var(--blue);margin-right:10px}
 .hero{position:relative;min-height:100vh;color:var(--white);display:flex;flex-direction:column;
   background:linear-gradient(105deg,rgba(37,64,180,.92) 0%,rgba(20,32,90,.85) 45%,rgba(30,30,55,.82) 100%),url("hero.jpg") center/cover no-repeat,#1c2a5a}
 .topbar{padding:22px 0}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.topbar .wrap{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.55rem}
 .brand .i{color:var(--blue-light);font-size:1.5em}
-.nav{display:flex;gap:30px;margin:0;padding:0;list-style:none}
-.nav a{text-decoration:none;font-size:1.05rem}
+.nav{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+.nav a{text-decoration:none;font-size:1.05rem;opacity:.9}
+.nav a:hover{opacity:1}
 .nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.hero-body{flex:1;display:flex;align-items:center;padding:60px 0 90px}
-.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;line-height:1.1;margin:0 0 22px;color:var(--blue-light);max-width:14ch}
+.hero-body{flex:1;display:flex;align-items:center;padding:40px 0 90px}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4.2rem);font-weight:700;line-height:1.12;margin:0 0 26px;color:var(--blue-light)}
+.hero h1 .br{display:none}
+@media (min-width:1100px){.hero h1 .br{display:inline}}
 .hero h1 b{color:var(--white)}
-.hero .tag{font-size:1.35rem;font-weight:700;margin:0 0 8px}
-.hero .phone{font-size:1.35rem;margin:0 0 34px}
+.hero .tag{font-size:1.3rem;font-weight:700;margin:0 0 2px}
+.hero .phone{font-size:1.3rem;margin:0 0 36px;opacity:.95}
 .hero .phone a{text-decoration:none}
 .actions{display:flex;flex-direction:column;gap:14px;max-width:480px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 22px;border-radius:999px;border:0;
@@ -114,6 +118,7 @@ h2 .i,h3 .i{color:var(--blue);margin-right:10px}
 
 @media (max-width:640px){
   .brand{font-size:1.15rem}
+  .topbar .wrap{gap:14px}
   .nav{gap:18px}
   .hero-body{padding:40px 0 70px}
   .grid{gap:24px;margin-bottom:60px}
@@ -138,7 +143,7 @@ h2 .i,h3 .i{color:var(--blue);margin-right:10px}
 
   <div class="hero-body">
     <div class="wrap">
-      <h1>Powering Your <b>Life</b>. Protecting What <b>Matters</b>.</h1>
+      <h1>Powering Your <b>Life</b>.<br class="br"> Protecting What <b>Matters</b>.</h1>
       <p class="tag">Safe. Reliable. 24/7.</p>
       <p class="phone"><a href="tel:647-561-3789">647-561-3789</a> (GTA office)</p>
 
